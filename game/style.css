@@ -1,0 +1,180 @@
+/* Gravity Yard — page chrome: dark top and bottom bars, a tool rail on the
+   left, and the canvas stage. The game itself is drawn on the canvas. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #16222e;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #eef3f6;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-width: 900px;
+}
+
+#topbar, #bottombar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: #1d2f3f;
+}
+
+#topbar {
+  border-bottom: 2px solid #0f1a24;
+}
+
+#bottombar {
+  border-top: 2px solid #0f1a24;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #ffd23e;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #9fb6c6;
+}
+
+.spacer { flex: 1; }
+
+.challenge-label, .gravity-label {
+  font-size: 13px;
+  color: #c6d6e0;
+}
+
+#challenge {
+  background: #0f1a24;
+  color: #eef3f6;
+  border: 1px solid #3a5568;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 14px;
+}
+
+.btn {
+  background: #2c4a63;
+  color: #eef3f6;
+  border: 1px solid #46657c;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn:hover { background: #38597a; }
+
+#middle {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+#toolbar {
+  width: 118px;
+  flex-shrink: 0;
+  background: #1d2f3f;
+  border-right: 2px solid #0f1a24;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #24394d;
+  color: #eef3f6;
+  border: 2px solid #3a5568;
+  border-radius: 8px;
+  padding: 9px 8px;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.tool:hover { background: #2e4a63; }
+
+.tool.active {
+  background: #ffd23e;
+  border-color: #ffd23e;
+  color: #1d2f3f;
+  font-weight: 700;
+}
+
+.tool .key {
+  display: inline-block;
+  min-width: 20px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  padding: 2px 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tool.active .key { background: rgba(0, 0, 0, 0.15); }
+
+#stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f1a24;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  cursor: crosshair;
+}
+
+#help-panel {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 430px;
+  max-width: 80%;
+  background: rgba(15, 26, 36, 0.94);
+  border: 1px solid #46657c;
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  z-index: 5;
+}
+
+#help-panel h2 { margin: 0 0 8px; font-size: 18px; color: #ffd23e; }
+#help-panel ul { margin: 8px 0; padding-left: 20px; }
+#help-panel li { margin-bottom: 4px; }
+
+.hidden { display: none; }
+
+#gravity { width: 160px; }
+
+#status {
+  font-size: 14px;
+  color: #c6d6e0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Yard — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">Gravity Yard</div>
+    <div class="subtitle">a physics sandbox — build it, break it, launch it</div>
+    <div class="spacer"></div>
+    <label class="challenge-label" for="challenge">Challenge</label>
+    <select id="challenge"></select>
+    <button id="help" class="btn">How to play</button>
+  </header>
+  <div id="middle">
+    <aside id="toolbar" aria-label="Build toolbar"></aside>
+    <main id="stage">
+      <canvas id="game" width="1280" height="800"></canvas>
+      <div id="help-panel" class="hidden">
+        <h2>How to play</h2>
+        <p>Pick a tool on the left, then click or drag on the yard.</p>
+        <ul>
+          <li><b>Move</b> — drag parts around, throw them. Click empty sky in Topple to drop a wrecking ball.</li>
+          <li><b>Plank</b> — drag from one end to the other to size a beam.</li>
+          <li><b>Crate / Metal / Ball / Wheel / Balloon</b> — click to drop one in.</li>
+          <li><b>Spring / Rope</b> — click two parts to link them.</li>
+          <li><b>TNT</b> — click to place; it blows after a short fuse. Click a TNT with Move selected to grab it.</li>
+          <li><b>Erase</b> — click a part to remove it.</li>
+        </ul>
+        <p>Keys: 1–0 pick tools, X erases, Space pauses, R rotates the plank ghost.</p>
+        <p>Challenges: bridge the gap and hold the crate, topple the tower, or launch the ball into the goal.</p>
+      </div>
+    </main>
+  </div>
+  <footer id="bottombar">
+    <button id="pause" class="btn">⏸ Pause</button>
+    <button id="reset" class="btn">Reset</button>
+    <button id="clear" class="btn">Clear yard</button>
+    <label class="gravity-label" for="gravity">Gravity <span id="gravity-val">100%</span></label>
+    <input id="gravity" type="range" min="196" max="1568" step="1" value="980">
+    <div class="spacer"></div>
+    <div id="status">Free Play — build anything</div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
